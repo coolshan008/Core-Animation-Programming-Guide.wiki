@@ -22,12 +22,12 @@ Most of the animations you create using Core Animation involve the modification 
 ###Layers Can Be Organized into Hierarchies
 Layers can be arranged hierarchically to create parent-child relationships. The arrangement of layers affects the visual content that they manage in a way that is similar to views. The hierarchy of a set of layers that are attached to views mirrors the corresponding view hierarchy. You can also add standalone layers into a layer hierarchy to extend the visual content of your app beyond just your views.
 
->Relevant Chapters: Building a Layer Hierarchy
+>**Relevant Chapters**:[ Building a Layer Hierarchy](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreAnimation_guide/BuildingaLayerHierarchy/BuildingaLayerHierarchy.html#//apple_ref/doc/uid/TP40004514-CH6-SW2)
 
 ###Actions Let You Change a Layer’s Default Behavior
 Implicit layer animations are achieved using action objects, which are generic objects that implement a predefined interface. Core Animation uses action objects to implement the default set of animations normally associated with layers. You can create your own action objects to implement custom animations or use them to implement other types of behaviors too. You then assign your action object to one of the layer’s properties. When that property changes, Core Animation retrieves your action object and tells it to perform its action.
 
->Relevant Chapters: Changing a Layer’s Default Behavior
+>**Relevant Chapters**: [Changing a Layer’s Default Behavior](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreAnimation_guide/ReactingtoLayerChanges/ReactingtoLayerChanges.html#//apple_ref/doc/uid/TP40004514-CH7-SW1)
 
 ##How to Use This Document
 
@@ -37,7 +37,8 @@ This document is intended for developers who need more control over their app’
 
 You should already understand the view architecture of your target platform and be familiar with how to create view-based animations. If not, you should read one of the following documents:
 
-For iOS apps, you should understand the view architecture described in View Programming Guide for iOS.
+For iOS apps, you should understand the view architecture described in [*View Programming Guide for iOS*](https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009503).
+
 For OS X apps, you should understand the view architecture described in View Programming Guide.
 
 ##See Also
