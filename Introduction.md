@@ -44,20 +44,23 @@
 
 我们可以通过一组实现预定义接口的通用动作对象来实现隐式图层变换。核心动画用动作对象来实现那些与图层密切相关的默认变换。你也能自己创建你自己的动作对象来实现个性化的变换，或者也可以用它们实现其他类型的行为。然后你可以将你的动作对象赋值给其中一个图层属性。当这个属性变换的时候，核心动画就会取回你的动作对象并令其实施它的动作。
 
->**Relevant Chapters**: [Changing a Layer’s Default Behavior](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreAnimation_guide/ReactingtoLayerChanges/ReactingtoLayerChanges.html#//apple_ref/doc/uid/TP40004514-CH7-SW1)
+>**相关文档**: [改变图层默认行为](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreAnimation_guide/ReactingtoLayerChanges/ReactingtoLayerChanges.html#//apple_ref/doc/uid/TP40004514-CH7-SW1)
 
-##How to Use This Document
+##如何使用这份文档
 
-This document is intended for developers who need more control over their app’s animations or who want to use layers to improve the drawing performance of their apps. This document also provides information about the integration between layers and views for both iOS and OS X. The integration between layers and views is different on iOS and OS X and understanding those differences is important to being able to create efficient animations.
+> This document is intended for developers who need more control over their app’s animations or who want to use layers to improve the drawing performance of their apps. This document also provides information about the integration between layers and views for both iOS and OS X. The integration between layers and views is different on iOS and OS X and understanding those differences is important to being able to create efficient animations.
 
-##Prerequisites
+这篇文档是为那些想要获得应用动画更多控制权或者是想要通过使用图层来提升应用绘图表现的开发者准备的。这里还提供了关于IOS以及OS X中图层和视图交互的信息。在IOS和OS X中图层和视图的交互是不同的，并且理解这其中的不同对于创建有效率的动画而言很重要。
 
-You should already understand the view architecture of your target platform and be familiar with how to create view-based animations. If not, you should read one of the following documents:
+##先决条件
 
-For iOS apps, you should understand the view architecture described in [*View Programming Guide for iOS*](https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009503).
+> You should already understand the view architecture of your target platform and be familiar with how to create view-based animations. If not, you should read one of the following documents:
 
-For OS X apps, you should understand the view architecture described in View Programming Guide.
+你应该已经理解了你的目标平台的视图架构并且对如何创建基于视图的动画比较熟悉。如果没有的话，你应该先阅读下面的文章：
 
-##See Also
+对于ios应用，你应该前往[*ios视图开发指南*](https://developer.apple.com/library/ios/documentation/WindowsViews/Conceptual/ViewPG_iPhoneOS/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009503).
+对于os x应用，你应该在视图开发指南中理解视图架构。
 
-For examples of how to implement specific types of animations using Core Animation, see *Core Animation Cookbook*.
+##补充
+
+想要了解使用核心动画实现特定种类动画的例子，请看 *Core Animation Cookbook*。
