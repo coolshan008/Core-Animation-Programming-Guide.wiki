@@ -1,6 +1,9 @@
-#About Core Animation
+#~~About Core Animation~~关于动画核心
 
-Core Animation is a graphics rendering and animation infrastructure available on both iOS and OS X that you use to animate the views and other visual elements of your app. With Core Animation, most of the work required to draw each frame of an animation is done for you. All you have to do is configure a few animation parameters (such as the start and end points) and tell Core Animation to start. Core Animation does the rest, handing most of the actual drawing work off to the onboard graphics hardware to accelerate the rendering. This automatic graphics acceleration results in high frame rates and smooth animations without burdening the CPU and slowing down your app.
+~~Core Animation is a graphics rendering and animation infrastructure available on both iOS and OS X that you use to animate the views and other visual elements of your app. With Core Animation, most of the work required to draw each frame of an animation is done for you. All you have to do is configure a few animation parameters (such as the start and end points) and tell Core Animation to start. Core Animation does the rest, handing most of the actual drawing work off to the onboard graphics hardware to accelerate the rendering. This automatic graphics acceleration results in high frame rates and smooth animations without burdening the CPU and slowing down your app.~~
+动画核心是你在IOS和OS X系统用来在app中生成视图动画和其他可视化元素的图形渲染和动画的基础设施。通过动画核心，绘制动画每个帧的绝大多数工作已经帮你完成。你需要做的就是修改动画的一些参数（比如说开始和结束的点）然后让动画核心开始工作。动画核心会帮你完成剩余的工作，将实际绘图
+的工作传输到运行中的图像设备来加速渲染。这种自动的图形加速可以在提高帧率和动画平滑效果的同时避免对cpu产生更多的负担，是你的应用产生卡顿。
+
 
 If you are writing iOS apps, you are using Core Animation whether you know it or not. And if you are writing OS X apps, you can take advantage of Core Animation with extremely little effort. Core Animation sits beneath AppKit and UIKit and is integrated tightly into the view workflows of Cocoa and Cocoa Touch. Of course, Core Animation also has interfaces that extend the capabilities exposed by your app’s views and give you more fine-grained control over your app’s animations.
 
