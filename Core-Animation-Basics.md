@@ -7,16 +7,22 @@
 
 > You use Core Animation to animate changes to your app’s views and visual objects. Most changes relate to modifying the properties of your visual objects. For example, you might use Core Animation to animate changes to a view’s position, size, or opacity. When you make such a change, Core Animation animates between the current value of the property and the new value you specify. You would typically not use Core Animation to replace the content of a view 60 times a second, such as in a cartoon. Instead, you use Core Animation to move a view’s content around the screen, fade that content in or out, apply arbitrary graphics transformations to the view, or change the view’s other visual attributes.
 
-你使用核心动画来改变应用的视图及可视物体的画面。大多数都与改变你的可视物体的属性相关。比如说，你可能会使用核心动画来改变一个视图的位置，尺寸或者透明度。当你做出这个改动的时候，核心动画会在当前值和新设定的值当中滑动。你一般不会使用核心动画以60HZ取代视图内容，比如说在动画里。然而，你会使用核心动画将一个视图的内容在屏幕中移动，让内容渐入或渐出，对这个视图产生任意的图形变换，或者是改变这个视图的其他可视参数。
+你使用核心动画来改变应用的视图及可视物体的画面。大多数都与改变你的可视物体的属性相关。比如说，你可能会使用核心动画来改变一个视图的位置，尺寸或者透明度。当你做出这个改动的时候，核心动画会在当前值和新设定的值当中滑动。你一般不会使用核心动画取代60HZ刷新的视图内容，比如说在动画里。然而，你会使用核心动画将一个视图的内容在屏幕中移动，让内容渐入或渐出，对这个视图进行任意的图形变换，或者是改变这个视图的其他可视参数。
 
-Layers Provide the Basis for Drawing and Animations
+##图层为绘图及动画提供了基础
 
-Layer objects are 2D surfaces organized in a 3D space and are at the heart of everything you do with Core Animation. Like views, layers manage information about the geometry, content, and visual attributes of their surfaces. Unlike views, layers do not define their own appearance. A layer merely manages the state information surrounding a bitmap. The bitmap itself can be the result of a view drawing itself or a fixed image that you specify. For this reason, the main layers you use in your app are considered to be model objects because they primarily manage data. This notion is important to remember because it affects the behavior of animations.
+> Layer objects are 2D surfaces organized in a 3D space and are at the heart of everything you do with Core Animation. Like views, layers manage information about the geometry, content, and visual attributes of their surfaces. Unlike views, layers do not define their own appearance. A layer merely manages the state information surrounding a bitmap. The bitmap itself can be the result of a view drawing itself or a fixed image that you specify. For this reason, the main layers you use in your app are considered to be model objects because they primarily manage data. This notion is important to remember because it affects the behavior of animations.
 
-The Layer-Based Drawing Model
-Most layers do not do any actual drawing in your app. Instead, a layer captures the content your app provides and caches it in a bitmap, which is sometimes referred to as the backing store. When you subsequently change a property of the layer, all you are doing is changing the state information associated with the layer object. When a change triggers an animation, Core Animation passes the layer’s bitmap and state information to the graphics hardware, which does the work of rendering the bitmap using the new information, as shown in Figure 1-1. Manipulating the bitmap in hardware yields much faster animations than could be done in software.
+图层是在3D空间中管理的2D平面，并且是核心动画的心脏。就像视图一样，图层管理了几何、内容以及平面可视参数的信息。和视图不一样的是，图层并不定义它们各自的外观。图层仅仅管理了位图的状态信息。这个位图可以是视图绘制的结果，也可以是你指定的一个图片。因此，你在应用中使用的主要图层被视为模型，因为它们主要管理数据。这个概念理应被牢记，因为它影响了动画的行为。
 
-Figure 1-1  How Core Animation draws content
+###基于图层的绘图模型
+> Most layers do not do any actual drawing in your app. Instead, a layer captures the content your app provides and caches it in a bitmap, which is sometimes referred to as the backing store. When you subsequently change a property of the layer, all you are doing is changing the state information associated with the layer object. When a change triggers an animation, Core Animation passes the layer’s bitmap and state information to the graphics hardware, which does the work of rendering the bitmap using the new information, as shown in Figure 1-1. Manipulating the bitmap in hardware yields much faster animations than could be done in software.
+
+你的应用中多数图层并不直接做绘图工作。相反，图层抓取你的应用提供的内容并且将他们缓存在位图中，这有时候被称为“回存”。当你随后改变图层的一个属性，你做的一切事情都是在改变跟这个图层对象相关的状态信息。当一个改变触发了动画，核心动画会将图层的位图和状态信息传到图像设备，然后使用这些新信息渲染，如图1-1所示。在硬件中操作位图会比在软件中产生更加快的动画。
+
+
+![How Core Animation draws content](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/basics_layer_rendering_2x.png)
+*Figure 1-1  核心动画绘图的方式*
 
 Because it manipulates a static bitmap, layer-based drawing differs significantly from more traditional view-based drawing techniques. With view-based drawing, changes to the view itself often result in a call to the view’s drawRect: method to redraw content using the new parameters. But drawing in this way is expensive because it is done using the CPU on the main thread. Core Animation avoids this expense by whenever possible by manipulating the cached bitmap in hardware to achieve the same or similar effects.
 
