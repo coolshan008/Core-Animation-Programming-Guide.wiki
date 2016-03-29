@@ -24,14 +24,23 @@
 ![How Core Animation draws content](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/basics_layer_rendering_2x.png)
 *Figure 1-1  核心动画绘图的方式*
 
-Because it manipulates a static bitmap, layer-based drawing differs significantly from more traditional view-based drawing techniques. With view-based drawing, changes to the view itself often result in a call to the view’s drawRect: method to redraw content using the new parameters. But drawing in this way is expensive because it is done using the CPU on the main thread. Core Animation avoids this expense by whenever possible by manipulating the cached bitmap in hardware to achieve the same or similar effects.
+> Because it manipulates a static bitmap, layer-based drawing differs significantly from more traditional view-based drawing techniques. With view-based drawing, changes to the view itself often result in a call to the view’s drawRect: method to redraw content using the new parameters. But drawing in this way is expensive because it is done using the CPU on the main thread. Core Animation avoids this expense by whenever possible by manipulating the cached bitmap in hardware to achieve the same or similar effects.
 
-Although Core Animation uses cached content as much as possible, your app must still provide the initial content and update it from time to time. There are several ways for your app to provide a layer object with content, which are described in detail in Providing a Layer’s Contents.
+因为它操作的是静态的位图， 基于图层的绘图和传统的基于视图的绘图技术有显著的不同。在基于视图的绘图中，对视图的改变常常会调用这个视图的绘图方法：使用新的参数来调用重绘内容。但是用这种方式代价高，因为它在主线程中占用了cpu的资源。核心动画则避免了这个开销，方法是尽可能地操作在硬件中的缓存位图来达到相同或相似的效果。
 
-Layer-Based Animations
-The data and state information of a layer object is decoupled from the visual presentation of that layer’s content onscreen. This decoupling gives Core Animation a way to interpose itself and animate the change from the old state values to new state values. For example, changing a layer’s position property causes Core Animation to move the layer from its current position to the newly specified position. Similar changes to other properties cause appropriate animations. Figure 1-2 illustrates a few of the types of animations you can perform on layers. For a list of layer properties that trigger animations, see Animatable Properties.
+> Although Core Animation uses cached content as much as possible, your app must still provide the initial content and update it from time to time. There are several ways for your app to provide a layer object with content, which are described in detail in Providing a Layer’s Contents.
 
-Figure 1-2  Examples of animations you can perform on layers
+虽然核心动画尽可能地使用了缓存的内容，你的应用仍必须提供初始内容并且不断地更新它。有好几种方法让你的应用为图层对象提供内容，这些会在提供图层内容[Providing a Layer's Contents](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreAnimation_guide/SettingUpLayerObjects/SettingUpLayerObjects.html#//apple_ref/doc/uid/TP40004514-CH13-SW4)中详细介绍。
+
+
+###基于图层的动画
+> The data and state information of a layer object is decoupled from the visual presentation of that layer’s content onscreen. This decoupling gives Core Animation a way to interpose itself and animate the change from the old state values to new state values. For example, changing a layer’s position property causes Core Animation to move the layer from its current position to the newly specified position. Similar changes to other properties cause appropriate animations. Figure 1-2 illustrates a few of the types of animations you can perform on layers. For a list of layer properties that trigger animations, see Animatable Properties.
+
+图层对象的数据以及状态信息和屏幕上图层内容的可视化表现是分离开来的。这种分离让核心动画能够干预自身并且动画化从旧状态值到新状态值的改变。举个例子，改变一个图层的位置属性会让核心动画将图层从它当前的位置移动到新设定的位置。对其他属性的类似修改也会产生相对应的动画。图1-2阐述了一些你能对图层作的动画种类。要获得触发动画的图层属性列表，参照[Animatable Properties](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreAnimation_guide/AnimatableProperties/AnimatableProperties.html#//apple_ref/doc/uid/TP40004514-CH11-SW1)
+
+
+![Examples of animations you can perform on layers](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/basics_animation_types_2x.png)
+*Figure 1-2 你能对图层所做的动画例子*
 
 During the course of an animation, Core Animation does all of the frame-by-frame drawing for you in hardware. All you have to do is specify the start and end points of the animation and let Core Animation do the rest. You can also specify custom timing information and animation parameters as needed; however, Core Animation provides suitable default values if you do not.
 
