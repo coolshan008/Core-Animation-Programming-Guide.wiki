@@ -42,31 +42,54 @@
 ![Examples of animations you can perform on layers](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/basics_animation_types_2x.png)
 *Figure 1-2 你能对图层所做的动画例子*
 
-During the course of an animation, Core Animation does all of the frame-by-frame drawing for you in hardware. All you have to do is specify the start and end points of the animation and let Core Animation do the rest. You can also specify custom timing information and animation parameters as needed; however, Core Animation provides suitable default values if you do not.
-
+> During the course of an animation, Core Animation does all of the frame-by-frame drawing for you in hardware. All you have to do is specify the start and end points of the animation and let Core Animation do the rest. You can also specify custom timing information and animation parameters as needed; however, Core Animation provides suitable default values if you do not.
 For more information about how to initiate animations and configure animation parameters, see Animating Layer Content.
 
-Layer Objects Define Their Own Geometry
+在动画过程中，核心动画为你完成了硬件中的层层框架下的绘图工作。你需要做的就是设定动画开始和结束的点，然后让核心动画帮你完成剩下的工作。你也可以根据需要自定义事件信息以及动画的参数；另一方面，如果你不想要自己设置的话，核心动画也为你提供了合适的默认设置。
+想要更多关于初始化动画以及设置动画参数的信息，请参考[让图层内容动起来](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/CreatingBasicAnimations/CreatingBasicAnimations.html#//apple_ref/doc/uid/TP40004514-CH3-SW1)
 
-One of the jobs of a layer is to manage the visual geometry for its content. The visual geometry encompasses information about the bounds of that content, its position on the screen, and whether the layer has been rotated, scaled, or transformed in any way. Like a view, a layer has frame and bounds rectangles that you can use to position the layer and its content. Layers also have other properties that views do not have, such as an anchor point, which defines the point around which manipulations occur. The way you specify some aspects of layer geometry also differs from how you specify that information for a view.
+##图层对象定义他们自己的几何体
 
-Layers Use Two Types of Coordinate Systems
-Layers make use of both point-based coordinate systems and unit coordinate systems to specify the placement of content. Which coordinate system is used depends on the type of information being conveyed. Point-based coordinates are used when specifying values that map directly to screen coordinates or must be specified relative to another layer, such as for the layer’s position property. Unit coordinates are used when the value should not be tied to screen coordinates because it is relative to some other value. For example, the layer’s anchorPoint property specifies a point relative to the bounds of the layer itself, which can change.
+> One of the jobs of a layer is to manage the visual geometry for its content. The visual geometry encompasses information about the bounds of that content, its position on the screen, and whether the layer has been rotated, scaled, or transformed in any way. Like a view, a layer has frame and bounds rectangles that you can use to position the layer and its content. Layers also have other properties that views do not have, such as an anchor point, which defines the point around which manipulations occur. The way you specify some aspects of layer geometry also differs from how you specify that information for a view.
 
-Among the most common uses for point-based coordinates is to specify the size and position of the layer, which you do using the layer’s bounds and position properties. The bounds defines the coordinate system of the layer itself and encompasses the layer’s size on the screen. The position property defines the location of the layer relative to its parent’s coordinate system. Although layers have a frame property, that property is actually derived from the values in the bounds and position properties and is used less frequently.
+图层的其中一个工作就是管理它的内容的可视化几何体，这些可视的几何体管理了内容的边界，在屏幕中的位置，以及图层是否进行过旋转、缩放、平移等操作。就和视图一样，图层有一个矩形的框架和边界限定了你放图层和它的内容的位置。图层也有其他一些视图没有的属性，比如说锚点——一个定义操作产生位置的点。你配置图层几何体的一些属性的方法也和你设置视图信息的方法有些不同。
 
-The orientation of a layer’s bounds and frame rectangles always matches the default orientation of the underlying platform. Figure 1-3 shows the default orientations of the bounds rectangle on both iOS and OS X. In iOS, the origin of the bounds rectangle is in the top-left corner of the layer by default, and in OS X it is in the bottom-left corner. If you share Core Animation code between iOS and OS X versions of your app, you must take such differences into consideration.
+###图层使用两种类型的坐标系统
+> Layers make use of both point-based coordinate systems and unit coordinate systems to specify the placement of content. Which coordinate system is used depends on the type of information being conveyed. Point-based coordinates are used when specifying values that map directly to screen coordinates or must be specified relative to another layer, such as for the layer’s position property. Unit coordinates are used when the value should not be tied to screen coordinates because it is relative to some other value. For example, the layer’s anchorPoint property specifies a point relative to the bounds of the layer itself, which can change.
 
-Figure 1-3  The default layer geometries for iOS and OS X
+图层可以使用基于点的坐标系统以及基于单位的坐标系统来标记内容的位置。使用的坐标系统的类型取决于当前正在传输的信息。基于点的坐标通常用在那些将数值与屏幕上的像素点直接对应或者是必须指定与另一个图层的相对位置的情况，比如说图层的位置属性。单位坐标会用在那些数值因为与其他数值相关而不应该与屏幕像素点绑定的情况。举个例子，图层的锚点属性设定了一个与图层边界相关的点，这个点通常是可以改变的。
 
-One thing to note in Figure 1-3 is that the position property is located in the middle of the layer. That property is one of several whose definition changes based on the value in the layer’s anchorPoint property. The anchor point represents the point from which certain coordinates originate and is described in more detail in Anchor Points Affect Geometric Manipulations.
+> Among the most common uses for point-based coordinates is to specify the size and position of the layer, which you do using the layer’s bounds and position properties. The bounds defines the coordinate system of the layer itself and encompasses the layer’s size on the screen. The position property defines the location of the layer relative to its parent’s coordinate system. Although layers have a frame property, that property is actually derived from the values in the bounds and position properties and is used less frequently.
 
-The anchor point is one of several properties that you specify using the unit coordinate system. Core Animation uses unit coordinates to represent properties whose values might change when the layer’s size changes. You can think of the unit coordinates as specifying a percentage of the total possible value. Every coordinate in the unit coordinate space has a range of 0.0 to 1.0. For example, along the x-axis, the left edge is at the coordinate 0.0 and the right edge is at the coordinate 1.0. Along the y-axis, the orientation of unit coordinate values changes depending on the platform, as shown in Figure 1-4.
+基于点的坐标会通常用来指定图层的尺寸和位置，这些情况下你使用了图层的边界和位置属性。这个边界定义了图层自己的坐标系统并且包含了图层在屏幕中尺寸。位置属性定义了这个图层相对于它的父图层坐标系统的位置。虽然图层有一个框架属性，那个属性实际上是从边界和位置属性的数值推导出来的，因此不太常用。
 
-Figure 1-4  The default unit coordinate systems for iOS and OS X
+> The orientation of a layer’s bounds and frame rectangles always matches the default orientation of the underlying platform. Figure 1-3 shows the default orientations of the bounds rectangle on both iOS and OS X. In iOS, the origin of the bounds rectangle is in the top-left corner of the layer by default, and in OS X it is in the bottom-left corner. If you share Core Animation code between iOS and OS X versions of your app, you must take such differences into consideration.
 
-Note: Until OS X 10.8, the geometryFlipped property was a way to change the default orientation of a layer’s y-axis when needed. Use of this property was sometimes necessary to correct the orientation of a layer when flip transforms were in involved. For example, if a parent view used a flip transform, the contents of its child views (and their corresponding layers) would often be inverted. In such cases, setting the geometryFlipped property of the child layers to YES was an easy way to correct the problem. In OS X 10.8 and later, AppKit manages this property for you and you should not modify it. For iOS apps, it is recommended that you do not use the geometryFlipped property at all.
-All coordinate values, whether they are points or unit coordinates are specified as floating-point numbers. The use of floating-point numbers allows you to specify precise locations that might fall between normal coordinate values. The use of floating-point values is convenient, especially during printing or when drawing to a Retina display where one point might be represented by multiple pixels. Floating-point values allow you to ignore the underlying device resolution and just specify values at the precision you need.
+图层边界和框架矩形的方向总是和底层平台默认的方向匹配。图1-3展示了ios和ox x平台下边界矩形的默认方向。在ios中，初始的边界矩形默认位于图层的左上角，在os x中则是左下角。如果你需要在ios和os x系统中共享核心动画的代码，你必须考虑这方面的差异。
+
+![The default layer geometries for ios and os x](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/layer_coords_bounds_2x.png)
+*Figure 1-3  iOS 和 OS X 的默认几何*
+
+> One thing to note in Figure 1-3 is that the position property is located in the middle of the layer. That property is one of several whose definition changes based on the value in the layer’s anchorPoint property. The anchor point represents the point from which certain coordinates originate and is described in more detail in Anchor Points Affect Geometric Manipulations.
+
+在图1-3中应该注意的是位置属性实际上位于图层的中央。这个属性是根据图层[锚点](https://developer.apple.com/library/tvos/documentation/GraphicsImaging/Reference/CALayer_class/index.html#//apple_ref/occ/instp/CALayer/anchorPoint)属性值改变定义的几个属性之一。锚点表示了一个特定坐标系产生的起始点，更多详情请参考[锚点影响几何手法](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/CoreAnimationBasics/CoreAnimationBasics.html#//apple_ref/doc/uid/TP40004514-CH2-SW17)
+
+> The anchor point is one of several properties that you specify using the unit coordinate system. Core Animation uses unit coordinates to represent properties whose values might change when the layer’s size changes. You can think of the unit coordinates as specifying a percentage of the total possible value. Every coordinate in the unit coordinate space has a range of 0.0 to 1.0. For example, along the x-axis, the left edge is at the coordinate 0.0 and the right edge is at the coordinate 1.0. Along the y-axis, the orientation of unit coordinate values changes depending on the platform, as shown in Figure 1-4.
+
+锚点是几个使用单位坐标系统来指定的属性之一。核心动画使用单位坐标系来表示那些会随着图层尺寸改变的属性。你可以认为单元格坐标系指定了数值的百分比。在单位坐标系中的每一个坐标的数值在0.0到1.0之间。比如，在x轴上，左边界是0.0，右边界是1.0.在y轴上，方向则会依据平台改变。如图1-4所示。
+
+![默认方向](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/layer_coords_unit_2x.png)
+*Figure 1-4  iOS 和 OS X 中的默认单位坐标系*
+
+
+> Note: Until OS X 10.8, the geometryFlipped property was a way to change the default orientation of a layer’s y-axis when needed. Use of this property was sometimes necessary to correct the orientation of a layer when flip transforms were in involved. For example, if a parent view used a flip transform, the contents of its child views (and their corresponding layers) would often be inverted. In such cases, setting the geometryFlipped property of the child layers to YES was an easy way to correct the problem. In OS X 10.8 and later, AppKit manages this property for you and you should not modify it. For iOS apps, it is recommended that you do not use the geometryFlipped property at all.
+
+**注意：**直到OS X 10.8,[几何翻转](https://developer.apple.com/library/tvos/documentation/GraphicsImaging/Reference/CALayer_class/index.html#//apple_ref/occ/instp/CALayer/geometryFlipped)属性都是一个改变y轴默认方向的方法。使用这个属性在翻转变换产生的时候有时必须匹配图层的方向。举个例子：当一个父视图使用了翻转变换，它的子视图（还有对应的图层）也会经常反过来。在某些情况下，设定子图层的`几何翻转`属性为[YES](https://developer.apple.com/library/tvos/documentation/Cocoa/Reference/ObjCRuntimeRef/index.html#//apple_ref/doc/c_ref/YES)通常是个简单的方法。从OS X 10.8开始，AppKit 会帮你管理这个属性，你不再需要自己修改它。对于ios设备，我们推荐你完全不要使用`几何翻转`属性。
+
+
+> All coordinate values, whether they are points or unit coordinates are specified as floating-point numbers. The use of floating-point numbers allows you to specify precise locations that might fall between normal coordinate values. The use of floating-point values is convenient, especially during printing or when drawing to a Retina display where one point might be represented by multiple pixels. Floating-point values allow you to ignore the underlying device resolution and just specify values at the precision you need.
+
+所有的坐标值，无论是点坐标还是单位坐标都是用浮点数表示的。浮点数会使你指定一个落在像素点之间的位置。浮点数的使用非常方便，特别是打印或者是在用多个像素表示一个点的Retina屏幕上绘图的时候。浮点数让你能够忽视底层设备的解析，你只需要根据你需要的精度设置数值。
 
 Anchor Points Affect Geometric Manipulations
 Geometry related manipulations of a layer occur relative to that layer’s anchor point, which you can access using the layer’s anchorPoint property. The impact of the anchor point is most noticeable when manipulating the position or transform properties of the layer. The position property is always specified relative to the layer’s anchor point, and any transformations you apply to the layer occur relative to the anchor point as well.
@@ -122,3 +145,5 @@ In addition to the layers associated with your views, you can also create layer 
 For information about how to enable layer support for your app’s views, see Enabling Core Animation Support in Your App. For information on how to create a layer object hierarchy, and for tips on when you might do so, see Building a Layer Hierarchy.
 
 NextPrevious
+
+
