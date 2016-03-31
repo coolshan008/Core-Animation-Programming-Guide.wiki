@@ -91,59 +91,115 @@ For more information about how to initiate animations and configure animation pa
 
 所有的坐标值，无论是点坐标还是单位坐标都是用浮点数表示的。浮点数会使你指定一个落在像素点之间的位置。浮点数的使用非常方便，特别是打印或者是在用多个像素表示一个点的Retina屏幕上绘图的时候。浮点数让你能够忽视底层设备的解析，你只需要根据你需要的精度设置数值。
 
-Anchor Points Affect Geometric Manipulations
-Geometry related manipulations of a layer occur relative to that layer’s anchor point, which you can access using the layer’s anchorPoint property. The impact of the anchor point is most noticeable when manipulating the position or transform properties of the layer. The position property is always specified relative to the layer’s anchor point, and any transformations you apply to the layer occur relative to the anchor point as well.
+###Anchor Points Affect Geometric Manipulations
+> Geometry related manipulations of a layer occur relative to that layer’s anchor point, which you can access using the layer’s anchorPoint property. The impact of the anchor point is most noticeable when manipulating the position or transform properties of the layer. The position property is always specified relative to the layer’s anchor point, and any transformations you apply to the layer occur relative to the anchor point as well.
 
-Figure 1-5 demonstrates how changing the anchor point from its default value to a different value affects the position property of a layer. Even though the layer has not moved within its parents’ bounds, moving the anchor point from the center of the layer to the layer’s bounds origin changes the value in the position property.
+对一个图层的几何相关操作是相对于这个图层的锚点的，你可以通过图层的[锚点](https://developer.apple.com/library/tvos/documentation/GraphicsImaging/Reference/CALayer_class/index.html#//apple_ref/occ/instp/CALayer/anchorPoint)属性来访问。锚点的影响一般在操作图层`位置`以及[变换](https://developer.apple.com/library/tvos/documentation/GraphicsImaging/Reference/CALayer_class/index.html#//apple_ref/occ/instp/CALayer/transform)属性的时比较明显。位置属性总是相对于锚点而设定的，同时你对图层所做的所有变换操作也都是相对于锚点进行的。
 
-Figure 1-5  How the anchor point affects the layer’s position property
+> Figure 1-5 demonstrates how changing the anchor point from its default value to a different value affects the position property of a layer. Even though the layer has not moved within its parents’ bounds, moving the anchor point from the center of the layer to the layer’s bounds origin changes the value in the position property.
 
-Figure 1-6 shows how changing the anchor point affects transforms applied to the layer. When you apply a rotation transform to the layer, the rotations occur around the anchor point. Because the anchor point is set to the middle of the layer by default, this normally creates the kind of rotation behavior that you would expect. However, if you change the anchor point, the results of the rotation are different.
+图1-5阐述了将锚点由默认值改变为另一个值得时候对图层`位置`属性的影响。虽然这个图层并没有移动到它的父图层的边界内，将锚点从这个图层的中间位置移动到图层的边界确实改变了`位置`属性。
 
-Figure 1-6  How the anchor point affects layer transformations
 
-Layers Can Be Manipulated in Three Dimensions
-Every layer has two transform matrices that you can use to manipulate the layer and its contents. The transform property of CALayer specifies the transforms that you want to apply both to the layer and its embedded sublayers. Normally you use this property when you want to modify the layer itself. For example, you might use that property to scale or rotate the layer or change its position temporarily. The sublayerTransform property defines additional transformations that apply only to the sublayers and is used most commonly to add a perspective visual effect to the contents of a scene.
+![1-5](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/layer_coords_anchorpoint_position_2x.png)
+*Figure 1-5  锚点如何对图层的位置属性造成影响*
 
-Transforms work by multiplying coordinate values through a matrix of numbers to get new coordinates that represent the transformed versions of the original points. Because Core Animation values can be specified in three dimensions, each coordinate point has four values that must be multiplied through a four-by-four matrix, as shown in Figure 1-7. In Core Animation, the transform in the figure is represented by the CATransform3D type. Fortunately, you do not have to modify the fields of this structure directly to perform standard transformations. Core Animation provides a comprehensive set of functions for creating scale, translation, and rotation matrices and for doing matrix comparisons. In addition to manipulating transforms using functions, Core Animation extends key-value coding support to allow you to modify a transform using key paths. For a list of key paths you can modify, see CATransform3D Key Paths.
+> Figure 1-6 shows how changing the anchor point affects transforms applied to the layer. When you apply a rotation transform to the layer, the rotations occur around the anchor point. Because the anchor point is set to the middle of the layer by default, this normally creates the kind of rotation behavior that you would expect. However, if you change the anchor point, the results of the rotation are different.
 
-Figure 1-7  Converting a coordinate using matrix math
+图1-6则展示了修改锚点如何对图层变换产生影响。当你对图层进行旋转变换的时候，这个旋转操作是围绕这个锚点的。因为锚点默认被设置为图层的中心，这一般来说可以产生你希望生成的旋转效果。但是，如果你改变了 锚点的位置，那么旋转的效果就会发生变化。
 
-Figure 1-8 shows the matrix configurations for some of the more common transformations you can make. Multiplying any coordinate by the identity transform returns the exact same coordinate. For other transformations, how the coordinate is modified depends entirely on which matrix components you change. For example, to translate along the x-axis only, you would supply a nonzero value for the tx component of the translation matrix and leave the ty and tz values to 0. For rotations, you would provide the appropriate sine and cosine values of the target rotation angle.
 
-Figure 1-8  Matrix configurations for common transformations
+![1-6](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/layer_coords_anchorpoint_transform_2x.png)
+*Figure 1-6  锚点如何对图层旋转造成影响*
 
-For information about the functions you use to create and manipulate transforms, see Core Animation Function Reference.
+###图层可以在三维下进行操作
+> Every layer has two transform matrices that you can use to manipulate the layer and its contents. The transform property of CALayer specifies the transforms that you want to apply both to the layer and its embedded sublayers. Normally you use this property when you want to modify the layer itself. For example, you might use that property to scale or rotate the layer or change its position temporarily. The sublayerTransform property defines additional transformations that apply only to the sublayers and is used most commonly to add a perspective visual effect to the contents of a scene.
 
-Layer Trees Reflect Different Aspects of the Animation State
+每个图层都有两个变换矩阵来操作图层以及它的内容。`CA图层`的[变换](https://developer.apple.com/library/tvos/documentation/GraphicsImaging/Reference/CALayer_class/index.html#//apple_ref/occ/instp/CALayer/transform)属性决定了你想对图层以及它的子图层想要进行的变换。通常来说，你在需要改变图层本身的时候会需要用到这个属性。举个例子，你可能会在想要暂时地缩放、旋转图层或是改变图层位置的时候修改这个属性，[子图层变换](https://developer.apple.com/library/tvos/documentation/GraphicsImaging/Reference/CALayer_class/index.html#//apple_ref/occ/instp/CALayer/sublayerTransform)属性则定义了对子图层额外的变换，这些变换只会对子图层生效，多数情况下我们用这个属性来添加一个场景的视角效果。
 
-An app using Core Animation has three sets of layer objects. Each set of layer objects has a different role in making the content of your app appear onscreen:
+> Transforms work by multiplying coordinate values through a matrix of numbers to get new coordinates that represent the transformed versions of the original points. Because Core Animation values can be specified in three dimensions, each coordinate point has four values that must be multiplied through a four-by-four matrix, as shown in Figure 1-7. In Core Animation, the transform in the figure is represented by the CATransform3D type. Fortunately, you do not have to modify the fields of this structure directly to perform standard transformations. Core Animation provides a comprehensive set of functions for creating scale, translation, and rotation matrices and for doing matrix comparisons. In addition to manipulating transforms using functions, Core Animation extends key-value coding support to allow you to modify a transform using key paths. For a list of key paths you can modify, see CATransform3D Key Paths.
 
-Objects in the model layer tree (or simply “layer tree”) are the ones your app interacts with the most. The objects in this tree are the model objects that store the target values for any animations. Whenever you change the property of a layer, you use one of these objects.
-Objects in the presentation tree contain the in-flight values for any running animations. Whereas the layer tree objects contain the target values for an animation, the objects in the presentation tree reflect the current values as they appear onscreen. You should never modify the objects in this tree. Instead, you use these objects to read current animation values, perhaps to create a new animation starting at those values.
-Objects in the render tree perform the actual animations and are private to Core Animation.
-Each set of layer objects is organized into a hierarchical structure like the views in your app. In fact, for an app that enables layers for all of its views, the initial structure of each tree matches the structure of the view hierarchy exactly. However, an app can add additional layer objects—that is, layers not associated with a view—into the layer hierarchy as needed. You might do this in situations to optimize your app’s performance for content that does not require all the overhead of a view. Figure 1-9 shows the breakdown of layers found in a simple iOS app. The window in the example contains a content view, which itself contains a button view and two standalone layer objects. Each view has a corresponding layer object that forms part of the layer hierarchy.
+变换是通过将坐标值和矩阵相乘获得新的坐标值来作为原坐标值变换后的坐标值。因为核心动画的值定义在三维坐标中，每一个坐标点都有四个值，因此必须和一个4X4的矩阵相乘，如同图1-7所示。在核心动画中，图像中的变换是通过[CATransform3D](https://developer.apple.com/library/tvos/documentation/GraphicsImaging/Reference/CALayer_class/index.html#//apple_ref/occ/instp/CALayer/sublayerTransform)类型来表示的。庆幸的是，你不需要在进行标准变换的时候对这个结构的域进行直接修改。核心动画提供了一套完备的函数来产生缩放，平移和旋转矩阵，并能够进行矩阵对比。除了能够使用函数来进行变换，核心动画还扩展了键值编码支持让你能够通过键路径来修改一个变换。想要知道你能够修改的键路径列表，请参照[CATransform3D Key Paths](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/Key-ValueCodingExtensions/Key-ValueCodingExtensions.html#//apple_ref/doc/uid/TP40004514-CH12-SW1)。
 
-Figure 1-9  Layers associated with a window
+![1-7](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/transform_basic_math_2x.png)
+*Figure 1-7  使用矩阵运算进行坐标变换*
 
-For every object in the layer tree, there is a matching object in the presentation and render trees, as shown in Figure 1-10. As was previously mentioned, apps primarily work with objects in the layer tree but may at times access objects in the presentation tree. Specifically, accessing the presentationLayer property of an object in the layer tree returns the corresponding object in the presentation tree. You might want to access that object to read the current value of a property that is in the middle of an animation.
+> Figure 1-8 shows the matrix configurations for some of the more common transformations you can make. Multiplying any coordinate by the identity transform returns the exact same coordinate. For other transformations, how the coordinate is modified depends entirely on which matrix components you change. For example, to translate along the x-axis only, you would supply a nonzero value for the tx component of the translation matrix and leave the ty and tz values to 0. For rotations, you would provide the appropriate sine and cosine values of the target rotation angle.
 
-Figure 1-10  The layer trees for a window
+图1-8展示了一些你通常使用的变换的矩阵设置。将任何坐标和恒等变换相乘会得到相同的坐标。对于其他变换，坐标如何变换取决于你修改了矩阵的哪一个部分。例如：如果只要修改x轴坐标，你需要为矩阵的`tx`成分赋非0的值，并让`ty`和`tz`的值为0。对于旋转来说，你需要提供合适的目标旋转角度的正弦余弦值。
 
-Important: You should access objects in the presentation tree only while an animation is in flight. While an animation is in progress, the presentation tree contains the layer values as they appear onscreen at that instant. This behavior differs from the layer tree, which always reflects the last value set by your code and is equivalent to the final state of the animation.
-The Relationship Between Layers and Views
+![1-8](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/transform_manipulations_2x.png)
+*Figure 1-8  常用变换的矩阵*
 
-Layers are not a replacement for your app’s views—that is, you cannot create a visual interface based solely on layer objects. Layers provide infrastructure for your views. Specifically, layers make it easier and more efficient to draw and animate the contents of views and maintain high frame rates while doing so. However, there are many things that layers do not do. Layers do not handle events, draw content, participate in the responder chain, or do many other things. For this reason, every app must still have one or more views to handle those kinds of interactions.
 
-In iOS, every view is backed by a corresponding layer object but in OS X you must decide which views should have layers. In OS X v10.8 and later, it probably makes sense to add layers to all of your views. However, you are not required to do so and can still disable layers in cases where the overhead is unwarranted and unneeded. Layers do increase your app’s memory overhead somewhat but their benefits often outweigh the disadvantage, so it is always best to test the performance of your app before disabling layer support.
+> For information about the functions you use to create and manipulate transforms, see Core Animation Function Reference.
 
-When you enable layer support for a view, you create what is referred to as a layer-backed view. In a layer-backed view, the system is responsible for creating the underlying layer object and for keeping that layer in sync with the view. All iOS views are layer-backed and most views in OS X are as well. However, in OS X, you can also create a layer-hosting view, which is a view where you supply the layer object yourself. For a layer-hosting view, AppKit takes a hands off approach with managing the layer and does not modify it in response to view changes.
+想要获取更多关于变换的函数的信息，请参考[核心动画函数参考](https://developer.apple.com/library/tvos/documentation/Cocoa/Reference/CoreAnimation_functions/index.html#//apple_ref/doc/uid/TP40004512)
 
+##图层树反映动画状态的不同方面
+
+> An app using Core Animation has three sets of layer objects. Each set of layer objects has a different role in making the content of your app appear onscreen:
+
+使用核心动画的应用会有三套图层对象。每一套图层对象都在生成你的应用显示时扮演不同的角色：
+
+- Objects in the model layer tree (or simply “layer tree”) are the ones your app interacts with the most. The objects in this tree are the model objects that store the target values for any animations. Whenever you change the property of a layer, you use one of these objects.
+  
+- Objects in the presentation tree contain the in-flight values for any running animations. Whereas the layer tree objects contain the target values for an animation, the objects in the presentation tree reflect the current values as they appear onscreen. You should never modify the objects in this tree. Instead, you use these objects to read current animation values, perhaps to create a new animation starting at those values.
+- Objects in the render tree perform the actual animations and are private to Core Animation.
+
+- 在模型图层树（或简称“图层树”）的对象是你的应用最常交互的。在这个树上的对象存储着所有动画的目标值。在你修改任何一个图层属性的时候，你都会用到这其中一个对象。
+- 在表示图层树上的对象中保存了目前正在生成的动画的变化值。虽然图层树中保存了所有动画的目标值，表示图层树上的对象则反映了动画出现在屏幕上时的即时值。你永远也不应该修改这个树上的对象，相反，你会需要使用这个树来读取当前的动画数值，可能从任何数值开始创建新的动画。
+- 在渲染图层树上的对象则用来生成实际的动画，这些对象都是核心动画私有的。
+
+> Each set of layer objects is organized into a hierarchical structure like the views in your app. In fact, for an app that enables layers for all of its views, the initial structure of each tree matches the structure of the view hierarchy exactly. However, an app can add additional layer objects—that is, layers not associated with a view—into the layer hierarchy as needed. You might do this in situations to optimize your app’s performance for content that does not require all the overhead of a view. Figure 1-9 shows the breakdown of layers found in a simple iOS app. The window in the example contains a content view, which itself contains a button view and two standalone layer objects. Each view has a corresponding layer object that forms part of the layer hierarchy.
+
+每一套图层对象都是像你的应用中的视图一样使用分层结构来组织的。实际上，对于一个对所有视图都激活了图层的应用来说，它每棵树的初始结构都是和视图的分层结构完全对应的。但是，一个应用能够根据需要增加额外的图层对象，换句话来说，某些独立于视图的图层对象到图层的分层结构中。你会在提升你的应用显示那些不需要整个视图的开销的内容的性能时用到这个。图1-9展示了在一个简单的ios应用中图层的分解。这个例子中的窗口包含了一个内容视图，它里面有一个按钮视图和两个独立的图层对象。每个视图都有一个对应的图层分层结构中的图层对象。
+
+![1-9](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/sublayer_hierarchy_2x.png)
+*Figure 1-9  与窗口相关联的图层*
+
+> For every object in the layer tree, there is a matching object in the presentation and render trees, as shown in Figure 1-10. As was previously mentioned, apps primarily work with objects in the layer tree but may at times access objects in the presentation tree. Specifically, accessing the presentationLayer property of an object in the layer tree returns the corresponding object in the presentation tree. You might want to access that object to read the current value of a property that is in the middle of an animation.
+
+对于在图层树中的每一个对象，在表示图层树和渲染图层树中都有一个对应的对象，如图1-10所示。正如前面提到的那样，应用主要和图层树中的对象交互，但有时也会访问在表示图层树中的对象。特别的，访问图层树中对象的[表示图层](https://developer.apple.com/library/tvos/documentation/GraphicsImaging/Reference/CALayer_class/index.html#//apple_ref/occ/instm/CALayer/presentationLayer)属性会返回一个在表示图层树上的对应对象。你可能想要访问那个对象来获取动画过程中的即时属性值。
+
+![1-10](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/Art/sublayer_hierarchies_2x.png)
+*Figure 1-10  一个窗口的图层树*
+
+> Important: You should access objects in the presentation tree only while an animation is in flight. While an animation is in progress, the presentation tree contains the layer values as they appear onscreen at that instant. This behavior differs from the layer tree, which always reflects the last value set by your code and is equivalent to the final state of the animation.
+
+```
+重要：你应该在一个动画进行的过程中访问表示图层树上的对象。当一个动画正在生成的时候，表示图层树包含了图层显示到屏幕上瞬间的数值。这一点和保存动画最终状态的图层树是不一样的。
+```
+
+
+##The Relationship Between Layers and Views
+
+> Layers are not a replacement for your app’s views—that is, you cannot create a visual interface based solely on layer objects. Layers provide infrastructure for your views. Specifically, layers make it easier and more efficient to draw and animate the contents of views and maintain high frame rates while doing so. However, there are many things that layers do not do. Layers do not handle events, draw content, participate in the responder chain, or do many other things. For this reason, every app must still have one or more views to handle those kinds of interactions.
+
+图层并不是视图的替代，因此你不能只借助图层对象来创建可视借口。图层为你的视图提供了基础设施。特别地，图层让绘制和动画化视图内容更加简单高效，能够保持较高的帧率。但是，还有很多事情图层并没有做。图层没有处理事件，绘制内容，参与响应链，还有其他很多事情。因此，每一个应用还是必须通过一个或多个视图来解决这类交互。
+
+> In iOS, every view is backed by a corresponding layer object but in OS X you must decide which views should have layers. In OS X v10.8 and later, it probably makes sense to add layers to all of your views. However, you are not required to do so and can still disable layers in cases where the overhead is unwarranted and unneeded. Layers do increase your app’s memory overhead somewhat but their benefits often outweigh the disadvantage, so it is always best to test the performance of your app before disabling layer support.
+
+在ios中，每一个视图背后都有一个图层对象；但是在os x中，你必须决定哪些视图有对应的图层。从OS X 10.8开始，你可以直接给你的所有视图添加图层。但是，你不是必须要这么做，你仍然可以在开销不必要的情况下令一些图层失效。图层确实会增加你的应用的内存开销，但瑕不掩瑜，因此你总好在取消图层支持之前对你的应用的性能进行测试。
+
+> When you enable layer support for a view, you create what is referred to as a layer-backed view. In a layer-backed view, the system is responsible for creating the underlying layer object and for keeping that layer in sync with the view. All iOS views are layer-backed and most views in OS X are as well. However, in OS X, you can also create a layer-hosting view, which is a view where you supply the layer object yourself. For a layer-hosting view, AppKit takes a hands off approach with managing the layer and does not modify it in response to view changes.
+
+当你为一个视图激活了图层支持，你创建了一个叫做*图层支撑*的视图，系统会为你创建底层的图层对象并且让图层和你的视图保持同步。所有ios视图都是图层支撑的，对于多数OS X的应用来说也是这样。但是，在OS X中，你也可以创建一个*图层自主*的视图，这种视图的图层对象需要你自行申请。对于一个图层自主的视图，AppKit简单地管理这些图层但是并不会在视图改变的时候对其进行修改。
+
+```
 Note: For layer-backed views, it is recommended that you manipulate the view, rather than its layer, whenever possible. In iOS, views are just a thin wrapper around layer objects, so any manipulations you make to the layer usually work just fine. But there are cases in both iOS and OS X where manipulating the layer instead of the view might not yield the desired results. Wherever possible, this document points out those pitfalls and tries to provide ways to help you work around them.
-In addition to the layers associated with your views, you can also create layer objects that do not have a corresponding view. You can embed these standalone layer objects inside of any other layer object in your app, including those that are associated with a view. You typically use standalone layer objects as part of a specific optimization path. For example, if you wanted to use the same image in multiple places, you could load the image once and associate it with multiple standalone layer objects and add those objects to the layer tree. Each layer then refers to the source image rather than trying to create its own copy of that image in memory.
+注意：对于一个图层支撑的视图，我们推荐你在任何可能的情况下操作视图而不是它的图层。在ios中，视图只是一个图层对象们的简单包装对象，因此任何你对图层的操作都通常能够很好地工作。但是在IOS和OS X系统中都会存在一些操作图层（而不是视图）不能得到理想效果的情况。本文会尽可能地指出那些缺陷并提供相应的解决办法帮你解决那些问题。
+```
+> In addition to the layers associated with your views, you can also create layer objects that do not have a corresponding view. You can embed these standalone layer objects inside of any other layer object in your app, including those that are associated with a view. You typically use standalone layer objects as part of a specific optimization path. For example, if you wanted to use the same image in multiple places, you could load the image once and associate it with multiple standalone layer objects and add those objects to the layer tree. Each layer then refers to the source image rather than trying to create its own copy of that image in memory.
 
-For information about how to enable layer support for your app’s views, see Enabling Core Animation Support in Your App. For information on how to create a layer object hierarchy, and for tips on when you might do so, see Building a Layer Hierarchy.
+除了那些与视图相关的图层，你还可以创建独立于视图的图层。你可以在你应用中的任何其他图层对象中嵌入这些独立的图层，这也包括那些和视图相关联的图层。你通常会使用独立图层对象作为一个特殊的优化路径的部分。例如：如果你想要在不同的地方使用同一个图片，你应该只装载这个图片一次，将它与多个独立的图层对象关联然后把这些图层对象加到图层树中。然后每一个图层会指向同一个图片而不是尝试在内存中生成它自己的图片拷贝。
 
-NextPrevious
+> For information about how to enable layer support for your app’s views, see Enabling Core Animation Support in Your App. For information on how to create a layer object hierarchy, and for tips on when you might do so, see Building a Layer Hierarchy.
+
+要获得更多关于应用视图的图层支持信息，请参考[Enabling Core Animation Support in Your App](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/SettingUpLayerObjects/SettingUpLayerObjects.html#//apple_ref/doc/uid/TP40004514-CH13-SW5).要想获取关于如何创建分层的图层对象的信息以及相关提示，请参考[Building a Layer Hierarchy](https://developer.apple.com/library/tvos/documentation/Cocoa/Conceptual/CoreAnimation_guide/BuildingaLayerHierarchy/BuildingaLayerHierarchy.html#//apple_ref/doc/uid/TP40004514-CH6-SW2)。
+
+[Next](https://github.com/coolshan008/Core-Animation-Programming-Guide/wiki/Core-Animation-Basics)
+
+[Previous](https://github.com/coolshan008/Core-Animation-Programming-Guide/wiki/Core-Animation-Basics)
 
 
